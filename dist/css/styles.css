@@ -1,0 +1,404 @@
+.skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 1100;
+}
+
+.navbar-brand > a {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    color: inherit;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .55rem;
+    background: var(--tblr-primary);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.brand-name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.nav-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.stat-card {
+    min-height: 150px;
+}
+
+.card-table td {
+    vertical-align: middle;
+}
+
+.app-footer {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+.footer-label {
+    letter-spacing: .08em;
+}
+
+.author-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .65rem .35rem .35rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 999px;
+    background: var(--tblr-bg-surface);
+    color: var(--tblr-body-color);
+    font-size: .8125rem;
+}
+
+.author-chip .avatar {
+    flex: 0 0 auto;
+}
+
+.public-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    border-bottom: 1px solid var(--tblr-border-color);
+    background: var(--tblr-bg-surface);
+}
+
+.public-navbar.is-over-hero {
+    border-bottom-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.public-navbar .navbar-nav {
+    gap: .35rem;
+}
+
+.public-navbar .navbar-nav .nav-link {
+    padding: .5rem .85rem;
+    border: 1px solid rgba(22, 38, 64, .08);
+    border-radius: 999px;
+    background: var(--tblr-bg-surface);
+    color: var(--tblr-body-color);
+    box-shadow: 0 .25rem .75rem rgba(22, 38, 64, .06);
+}
+
+.public-navbar .navbar-nav .nav-link:hover,
+.public-navbar .navbar-nav .nav-link:focus-visible {
+    color: var(--tblr-primary);
+}
+
+.public-navbar .navbar-toggler,
+.public-navbar .navbar-brand .fw-semibold {
+    padding: .35rem .65rem;
+    border-radius: .75rem;
+    background: var(--tblr-bg-surface);
+}
+
+@media (max-width: 767.98px) {
+    .public-navbar .navbar-collapse {
+        padding: .75rem;
+        border-radius: .75rem;
+        background: var(--tblr-bg-surface);
+        box-shadow: 0 .5rem 1.5rem rgba(22, 38, 64, .12);
+    }
+}
+
+.mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    min-height: 3.5rem;
+    border-bottom: 1px solid var(--tblr-border-color);
+    background: var(--tblr-bg-surface);
+}
+
+.mobile-topbar .container-fluid {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.mobile-topbar .navbar-brand {
+    gap: .5rem;
+    margin: 0;
+}
+
+.mobile-topbar .brand-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: .55rem;
+}
+
+.mobile-topbar .brand-mark .ti {
+    font-size: 1.25rem;
+}
+
+.mobile-employee-sidebar {
+    --tblr-offcanvas-width: min(18rem, 86vw);
+}
+
+.mobile-employee-sidebar .navbar-brand {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .mobile-employee-sidebar {
+        background-color: var(--tblr-bg-surface) !important;
+    }
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-top: calc(-1 * var(--public-header-height, 73px));
+    overflow: hidden;
+    padding: calc(3rem + var(--public-header-height, 73px)) 0 3rem;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(var(--tblr-primary-rgb), .12), transparent 45%),
+        radial-gradient(circle at 5% 90%, rgba(var(--tblr-primary-rgb), .06), transparent 40%);
+}
+
+.hero > .container-xl {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+}
+
+.hero-bg {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(var(--tblr-primary-rgb), .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--tblr-primary-rgb), .09) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+.hero-copy {
+    animation: hero-rise .7s ease-out both;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
+.hero-lead {
+    max-width: 36rem;
+    font-size: 1.125rem;
+}
+
+.hero-visual {
+    position: relative;
+    isolation: isolate;
+    max-width: 38rem;
+    margin-inline: auto;
+    animation: hero-rise .8s .12s ease-out both;
+}
+
+.hero-visual::before {
+    position: absolute;
+    z-index: -1;
+    top: -12%;
+    right: -12%;
+    width: 76%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(var(--tblr-primary-rgb), .16), transparent 68%);
+    content: "";
+}
+
+.hero-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.24;
+    border-radius: 1.5rem;
+    object-fit: cover;
+    object-position: center 56%;
+    box-shadow: 0 1.5rem 4rem rgba(22, 38, 64, .2);
+}
+
+.hero-photo-caption {
+    position: absolute;
+    bottom: 1.5rem;
+    left: -1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    max-width: calc(100% - 1rem);
+    padding: .8rem 1rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .9rem;
+    background: var(--tblr-bg-surface);
+    box-shadow: 0 .75rem 2rem rgba(22, 38, 64, .16);
+    animation: hero-float 5s ease-in-out infinite;
+}
+
+.hero-caption-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .75rem;
+    background: var(--tblr-green-lt);
+    color: var(--tblr-green);
+    font-size: 1.35rem;
+}
+
+.hero-photo-caption strong,
+.hero-photo-caption small {
+    display: block;
+}
+
+.hero-photo-caption strong {
+    font-size: .9rem;
+}
+
+.hero-photo-caption small {
+    margin-top: .15rem;
+    color: var(--tblr-secondary);
+    font-size: .78rem;
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-.4rem);
+    }
+}
+
+.home-section {
+    padding: 4rem 0;
+    scroll-margin-top: var(--public-header-height, 73px);
+}
+
+.section-heading {
+    max-width: 38rem;
+    margin-bottom: 2rem;
+}
+
+.section-heading h3 {
+    margin-bottom: .35rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.cta-card {
+    border: 0;
+    background: var(--tblr-primary);
+    color: #fff;
+}
+
+.cta-card h3 {
+    color: #fff;
+}
+
+.staff-link {
+    opacity: .6;
+}
+
+.staff-link:hover {
+    opacity: 1;
+}
+
+@media (max-width: 992px) {
+    .hero-photo-caption {
+        bottom: .75rem;
+        left: .75rem;
+    }
+
+    .app-footer {
+        text-align: center;
+    }
+
+    .app-footer .d-flex {
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-copy,
+    .hero-visual,
+    .hero-photo-caption {
+        animation: none;
+    }
+}
+
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #172c4b;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(23, 44, 75, .16);
+}
+
+.brand-mark svg {
+    display: block;
+}
+.sidebar-employee {
+    gap: .5rem;
+    padding: .25rem .5rem;
+}
+.public-site .page-wrapper {
+    overflow-x: clip;
+}

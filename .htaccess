@@ -1,0 +1,8 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^dist(?:/|$) - [END]
+    RewriteRule ^index\.php$ - [END]
+    RewriteRule ^ index.php [END,QSA]
+</IfModule>
