@@ -62,6 +62,7 @@ global $app;
             <div class="col-lg-4 text-lg-end">
                 <div class="d-flex justify-content-lg-end gap-3">
                     <a href="<?= e(page_url('report')) ?>" class="link-secondary small">Zgłoś naprawę</a>
+                    <a href="<?= e(page_url('status-lookup')) ?>" class="link-secondary small">Sprawdź status</a>
                     <a href="<?= e(page_url('dashboard')) ?>" class="link-secondary small staff-link">Panel pracownika</a>
                 </div>
             </div>

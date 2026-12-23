@@ -88,6 +88,26 @@ $tickets = [
             </div>
         </div>
 
+        <div class="col-lg-12">
+            <div class="card card-md">
+                <div class="card-header"><h3 class="card-title">Test połączenia z bazą danych</h3></div>
+                <div class="card-body">
+                    <div class="d-flex mb-4">
+                        <?php
+                            $conn = db();
+                            $res = $conn->query("SELECT 1 + 1 as result");
+                            $rows = $res->rowCount();
+                            $arr = $res->fetch(PDO::FETCH_ASSOC);
+                            if (!$arr) die("Błąd zapytania do bazy danych");
+                        ?>
+                        <div class="ms-3">
+                            1 + 1 = <?=$arr['result']?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="col-12">
             <div class="card">
                 <div class="card-body">

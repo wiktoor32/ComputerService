@@ -50,6 +50,7 @@ global $app;
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('#uslugi')) ?>"><span class="nav-link-title">Usługi</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('#jak-to-dziala')) ?>"><span class="nav-link-title">Jak to działa</span></a></li>
                 <li class="nav-item"><a class="nav-link" href="<?= e(url('#faq')) ?>"><span class="nav-link-title">FAQ</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="<?= e(page_url('status-lookup')) ?>"><span class="nav-link-title">Status naprawy</span></a></li>
             </ul>
             <a href="<?= e(page_url('report')) ?>" class="btn btn-primary">Zgłoś naprawę</a>
         </div>

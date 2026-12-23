@@ -271,6 +271,29 @@
     animation: hero-float 5s ease-in-out infinite;
 }
 
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-.4rem);
+    }
+}
+
 .hero-caption-icon {
     display: inline-flex;
     flex: 0 0 auto;
@@ -297,29 +320,6 @@
     margin-top: .15rem;
     color: var(--tblr-secondary);
     font-size: .78rem;
-}
-
-@keyframes hero-rise {
-    from {
-        opacity: 0;
-        transform: translateY(1rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes hero-float {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-.4rem);
-    }
 }
 
 .home-section {
@@ -377,6 +377,195 @@
     .hero-photo-caption {
         animation: none;
     }
+}
+
+.report-page {
+    max-width: 58rem;
+}
+
+.status-result-card {
+    width: 100%;
+}
+
+.status-result-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.status-result-heading {
+    min-width: 0;
+}
+
+.status-result-badge {
+    flex: 0 0 auto;
+    padding: .45rem .7rem;
+    font-size: .8125rem;
+}
+
+.status-result-body {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.status-result-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(var(--tblr-green-rgb), .22);
+    border-radius: .75rem;
+    background: rgba(var(--tblr-green-rgb), .055);
+}
+
+.status-result-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .75rem;
+    background: var(--tblr-green-lt);
+    color: var(--tblr-green);
+    font-size: 1.5rem;
+}
+
+.status-result-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.status-result-detail dt {
+    margin-bottom: .25rem;
+    font-size: .8125rem;
+    color: var(--tblr-secondary);
+}
+
+.status-result-detail dd {
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.status-result-detail-comment {
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+.status-result-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+.status-result-total > div {
+    display: grid;
+    gap: .15rem;
+}
+
+.status-result-price {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+    .status-result-header,
+    .status-result-body {
+        padding: 1rem;
+    }
+
+    .status-result-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .status-result-detail-comment {
+        grid-column: auto;
+    }
+
+    .status-result-total {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.report-intro {
+    max-width: 42rem;
+    margin-bottom: 1.5rem;
+}
+
+.report-page fieldset {
+    min-width: 0;
+}
+
+.report-page legend {
+    float: none;
+    width: auto;
+}
+
+.status-page {
+    display: grid;
+    min-height: 55vh;
+    place-items: center;
+}
+
+.status-content {
+    max-width: 36rem;
+}
+
+.status-content-wide {
+    max-width: 46rem;
+}
+
+.status-error-detail {
+    padding: 1.25rem;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: .75rem;
+    background: var(--tblr-bg-surface);
+}
+
+.status-error-meta {
+    display: grid;
+    gap: .75rem;
+}
+
+.status-error-meta dt {
+    margin-bottom: .15rem;
+    font-size: .8125rem;
+    color: var(--tblr-secondary);
+}
+
+.status-error-meta dd {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.status-error-trace {
+    max-height: 16rem;
+    overflow: auto;
+    padding: .85rem 1rem;
+    border-radius: .5rem;
+    background: var(--tblr-bg-surface-secondary, #f1f5f9);
+    font-size: .8125rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.status-code {
+    font-size: clamp(4rem, 12vw, 7rem);
+    line-height: 1;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
 }
 
 .brand-mark {

@@ -1,0 +1,5 @@
+<?php
+
+// REPAIR ORDER CONSTS
+const ORDER_NO_QUERY_PARAM = 'o';
+const ORDER_PICKUP_NO_QUERY_PARAM = 'p';

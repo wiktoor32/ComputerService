@@ -2,7 +2,6 @@
 
 use App\Db\Connection;
 
-
 /**
  * Funkcja pomocnicza do sanityzacji znaków specjalnych
  */
@@ -33,10 +32,13 @@ function url(string $path = ''): string
 
 /**
  * Tworzy lokalny link do strony aplikacji.
+ * @param array $query tablica asocjacyjna gdzie każdy wpis odpowiada danemu finalnemu query param
  */
-function page_url(string $page): string
+function page_url(string $page, array $query = []): string
 {
-    return $page === 'home' ? url() : url(rawurlencode($page));
+    $url = $page === 'home' ? url() : url(rawurlencode($page));
+
+    return $query ? $url . '?' . http_build_query($query) : $url;
 }
 
 /**

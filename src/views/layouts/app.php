@@ -45,6 +45,7 @@ global $currentPage;
                         <div class="col">
                             <div class="page-pretitle">Panel administracyjny</div>
                             <h2 class="page-title"><?= e($pageTitle) ?></h2>
+                            <div class="text-secondary small mt-1">Dane przykładowe</div>
                         </div>
                         <div class="col-auto ms-auto d-print-none">
                             <a href="#" class="btn btn-primary">
