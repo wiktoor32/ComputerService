@@ -70,6 +70,9 @@
             </fieldset>
         </div>
 
+        <?=honeypot_field()?>
+        <?=csrf_field()?>
+
         <div class="card-footer d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-4">
             <span class="text-secondary small">Wysyłanie zgłoszeń nie jest jeszcze dostępne.</span>
             <button type="button" class="btn btn-primary" disabled>

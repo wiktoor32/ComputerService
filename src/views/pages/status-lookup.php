@@ -10,7 +10,7 @@
     if(isset($_GET[ORDER_PICKUP_NO_QUERY_PARAM]))
     {
         // normalizujemy do formy 123456 zamiast np. 12 34 56 lub 123 456
-        $orderPickupNo = implode('', explode(' ', trim("".$_GET[ORDER_PICKUP_NO_QUERY_PARAM])));
+        $orderPickupNo = normalize_pickup_code("".$_GET[ORDER_PICKUP_NO_QUERY_PARAM]);
     }
 
     // przy wypełnionych z linku danych wyłączamy inputy
@@ -18,7 +18,7 @@
 
     $statusExamples = [
         [
-            "order" => "CS-1048",
+            "order" => "ZS#1048",
             "badge" => "Przyjęte",
             "badgeClass" => "bg-blue-lt",
             "state" => "received",
@@ -29,7 +29,7 @@
             "comment" => "Przykładowy wpis: sprzęt zarejestrowany w serwisie.",
         ],
         [
-            "order" => "CS-1049",
+            "order" => "ZS#1049",
             "badge" => "Wycena",
             "badgeClass" => "bg-yellow-lt",
             "state" => "estimate",
@@ -42,7 +42,7 @@
             "amount" => "180,00 zł",
         ],
         [
-            "order" => "CS-1050",
+            "order" => "ZS#1050",
             "badge" => "W realizacji",
             "badgeClass" => "bg-azure-lt",
             "state" => "in-progress",
@@ -53,7 +53,7 @@
             "comment" => "Przykładowy wpis: serwis realizuje zgłoszoną naprawę.",
         ],
         [
-            "order" => "CS-1051",
+            "order" => "ZS#1051",
             "badge" => "Zakończono",
             "badgeClass" => "bg-green-lt",
             "state" => "completed",
@@ -86,7 +86,7 @@
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="order-number" class="form-label">Numer zlecenia</label>
-                    <input id="order-number" name="order_number" type="text" class="form-control" placeholder="CS-1048" value="<?= e($orderNo ?? '') ?>" autocomplete="off" disabled>
+                    <input id="order-number" name="order_number" type="text" class="form-control" placeholder="ZS#1048" value="<?= e($orderNo ?? '') ?>" autocomplete="off" disabled>
                 </div>
                 <div class="col-md-6">
                     <label for="pickup-code" class="form-label">Kod odbioru</label>
@@ -94,6 +94,8 @@
                 </div>
             </div>
         </div>
+        <?=honeypot_field()?>
+        <?=csrf_field()?>
         <div class="card-footer d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-4">
             <span class="text-secondary small">Brak połączenia z wyszukiwaniem zleceń.</span>
             <button type="submit" class="btn btn-primary" disabled>

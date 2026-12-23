@@ -18,11 +18,11 @@
                 <dl class="mb-0">
                     <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2">
                         <dt class="text-secondary fw-normal">Przykładowy numer zlecenia</dt>
-                        <dd class="mb-0 fw-semibold font-monospace">CS-1049</dd>
+                        <dd class="mb-0 fw-semibold font-monospace"><?= e(format_order_no(1049)) ?></dd>
                     </div>
                     <div class="d-flex flex-column flex-sm-row justify-content-between gap-1 py-2">
                         <dt class="text-secondary fw-normal">Przykładowy kod odbioru</dt>
-                        <dd class="mb-0 fw-semibold font-monospace">482 731</dd>
+                        <dd class="mb-0 fw-semibold font-monospace"><?= e(format_pickup_code('482731')) ?></dd>
                     </div>
                 </dl>
             </div>
@@ -30,7 +30,7 @@
 
         <p class="text-secondary small text-center mb-4">Dane powyżej są przykładowe i nie umożliwiają sprawdzenia rzeczywistego zlecenia.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a href="<?= e(page_url('status-lookup', [ORDER_NO_QUERY_PARAM => 'CS-1049', ORDER_PICKUP_NO_QUERY_PARAM => '482731'])) ?>" class="btn btn-primary">Przejdź do sprawdzania statusu</a>
+            <a href="<?= e(page_url('status-lookup', [ORDER_NO_QUERY_PARAM => format_order_no(1049), ORDER_PICKUP_NO_QUERY_PARAM => normalize_pickup_code('482731')])) ?>" class="btn btn-primary">Przejdź do sprawdzania statusu</a>
             <a href="<?= e(page_url('home')) ?>" class="btn btn-outline-secondary">Strona główna</a>
         </div>
     </div>

@@ -94,10 +94,7 @@ $tickets = [
                 <div class="card-body">
                     <div class="d-flex mb-4">
                         <?php
-                            $conn = db();
-                            $res = $conn->query("SELECT 1 + 1 as result");
-                            $rows = $res->rowCount();
-                            $arr = $res->fetch(PDO::FETCH_ASSOC);
+                            $arr = db_fetch('SELECT 1 + 1 AS result');
                             if (!$arr) die("Błąd zapytania do bazy danych");
                         ?>
                         <div class="ms-3">
